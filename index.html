@@ -1,0 +1,606 @@
+
+<style>
+  :root {
+    --sm-orange: #F47F47;
+    --sm-orange-light: #FEF0E8;
+    --sm-orange-dark: #C45F27;
+    --sm-dark: #1E2A35;
+    --sm-blue: #1B3A5C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .portal-frame {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    min-height: 640px;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  /* NAV */
+  .nav {
+    background: #1B3A5C;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-logo span { color: #F47F47; }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-tab.active { background: rgba(244,127,71,0.2); color: #F47F47; }
+  .nav-tab:hover:not(.active) { background: rgba(255,255,255,0.08); color: #fff; }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ---- BEWERBER VIEW ---- */
+  .apply-hero {
+    background: linear-gradient(135deg, #1B3A5C 0%, #1E2A35 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    color: white;
+  }
+  .apply-hero h1 { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .apply-hero p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .form-wrap { padding: 1.25rem; }
+
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 1.25rem;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    flex: 1;
+  }
+  .step.active { color: #F47F47; }
+  .step.done { color: #1D9E75; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--color-background-secondary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+  .step.active .step-num { background: #F47F47; color: white; border-color: #F47F47; }
+  .step.done .step-num { background: #1D9E75; color: white; border-color: #1D9E75; }
+  .step-line { flex: 1; height: 0.5px; background: var(--color-border-tertiary); margin: 0 4px; max-width: 30px; }
+
+  .form-section { margin-bottom: 1.25rem; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-grid.full { grid-template-columns: 1fr; }
+  .field-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .field-label { font-size: 12px; color: var(--color-text-secondary); }
+  .field-req { color: #F47F47; }
+  .field-input {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 7px 10px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    width: 100%;
+  }
+  .field-input:focus { outline: none; border-color: #F47F47; }
+
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .chip.selected { background: #FEF0E8; border-color: #F47F47; color: #C45F27; }
+
+  .upload-box {
+    background: var(--color-background-primary);
+    border: 0.5px dashed var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .upload-box:hover { border-color: #F47F47; }
+  .upload-box i { font-size: 22px; color: var(--color-text-tertiary); }
+  .upload-box p { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .btn-primary {
+    background: #F47F47;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .btn-primary:hover { background: #C45F27; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  /* ---- JOBS VIEW ---- */
+  .jobs-header {
+    background: #1B3A5C;
+    padding: 1.5rem;
+    color: white;
+  }
+  .jobs-header h1 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .jobs-header p { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  .jobs-list { padding: 1rem; display: flex; flex-direction: column; gap: 10px; }
+
+  .job-card {
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-lg);
+    border: 0.5px solid var(--color-border-tertiary);
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .job-card:hover { border-color: #F47F47; }
+  .job-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .job-title { font-size: 14px; font-weight: 500; }
+  .job-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .badge-new { background: #E1F5EE; color: #0F6E56; }
+  .badge-urgent { background: #FAECE7; color: #993C1D; }
+  .badge-open { background: #FEF0E8; color: #C45F27; }
+  .job-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .job-meta-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--color-text-secondary); }
+
+  /* ---- ADMIN VIEW ---- */
+  .admin-layout { display: flex; min-height: 588px; }
+  .admin-sidebar {
+    width: 140px;
+    background: #1E2A35;
+    padding: 1rem 0;
+    flex-shrink: 0;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    transition: all 0.12s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-item.active { color: #F47F47; border-left-color: #F47F47; background: rgba(244,127,71,0.08); }
+  .sidebar-item:hover:not(.active) { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.04); }
+  .sidebar-section { font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.8px; text-transform: uppercase; padding: 14px 14px 4px; }
+
+  .admin-content { flex: 1; padding: 1rem; overflow: hidden; }
+  .admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .admin-title { font-size: 15px; font-weight: 500; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1rem; }
+  .stat-card {
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    padding: 10px 12px;
+  }
+  .stat-label { font-size: 10px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .stat-val { font-size: 20px; font-weight: 500; }
+  .stat-val.orange { color: #F47F47; }
+  .stat-val.green { color: #1D9E75; }
+  .stat-val.blue { color: #185FA5; }
+
+  .table-wrap {
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-lg);
+    border: 0.5px solid var(--color-border-tertiary);
+    overflow: hidden;
+  }
+  .table-head {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 80px;
+    padding: 8px 12px;
+    background: var(--color-background-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .table-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 80px;
+    padding: 9px 12px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .table-row:hover { background: var(--color-background-secondary); }
+  .applicant-info { display: flex; flex-direction: column; gap: 1px; }
+  .applicant-name { font-size: 13px; font-weight: 500; }
+  .applicant-sub { font-size: 11px; color: var(--color-text-secondary); }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .status-new { background: #E6F1FB; color: #185FA5; }
+  .status-review { background: #FAEEDA; color: #854F0B; }
+  .status-active { background: #E1F5EE; color: #0F6E56; }
+  .status-rejected { background: #FCEBEB; color: #A32D2D; }
+
+  .action-btn {
+    background: transparent;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all 0.1s;
+  }
+  .action-btn:hover { border-color: #F47F47; color: #F47F47; }
+
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-new { background: #185FA5; }
+  .dot-review { background: #BA7517; }
+  .dot-active { background: #1D9E75; }
+  .dot-rejected { background: #A32D2D; }
+
+</style>
+
+<div class="portal-frame">
+
+  <nav class="nav">
+    <div class="nav-logo"><i class="ti ti-bolt" aria-hidden="true"></i> Stage<span>Mate</span> Portal</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showView('apply')"><i class="ti ti-user-plus" aria-hidden="true"></i> Bewerben</button>
+      <button class="nav-tab" onclick="showView('jobs')"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</button>
+      <button class="nav-tab" onclick="showView('admin')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Admin</button>
+    </div>
+  </nav>
+
+  <!-- BEWERBEN VIEW -->
+  <div class="view active" id="view-apply">
+    <div class="apply-hero">
+      <h1>Werde Teil des Teams</h1>
+      <p>Füll das Formular aus – wir melden uns in der Regel innerhalb von 3 Werktagen bei dir.</p>
+    </div>
+    <div class="form-wrap">
+      <div class="step-indicator">
+        <div class="step active"><div class="step-num">1</div><span>Persönlich</span></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">2</div><span>Einsatz</span></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">3</div><span>Dokumente</span></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">4</div><span>Konto</span></div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-label">Persönliche Daten</div>
+        <div class="form-grid">
+          <div class="field-wrap">
+            <span class="field-label">Vorname <span class="field-req">*</span></span>
+            <input class="field-input" placeholder="Max" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Nachname <span class="field-req">*</span></span>
+            <input class="field-input" placeholder="Mustermann" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Geburtsdatum <span class="field-req">*</span></span>
+            <input class="field-input" type="date" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Kleidergröße <span class="field-req">*</span></span>
+            <select class="field-input">
+              <option>Bitte wählen</option>
+              <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Telefon <span class="field-req">*</span></span>
+            <input class="field-input" placeholder="+49 170 1234567" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">E-Mail <span class="field-req">*</span></span>
+            <input class="field-input" placeholder="max@mail.de" />
+          </div>
+        </div>
+        <div class="form-grid full" style="margin-top: 10px;">
+          <div class="field-wrap">
+            <span class="field-label">Adresse</span>
+            <input class="field-input" placeholder="Straße, PLZ Ort" />
+          </div>
+          <div class="field-wrap" style="margin-top: 10px;">
+            <span class="field-label">Aktueller Beruf / Tätigkeit</span>
+            <input class="field-input" placeholder="z.B. Student, Elektriker, Servicekraft…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-label">Einsatzbereiche</div>
+        <div class="chips-wrap" id="chips-bereich">
+          <div class="chip selected" onclick="toggleChip(this)"><i class="ti ti-tool" aria-hidden="true"></i> Auf- & Abbau</div>
+          <div class="chip" onclick="toggleChip(this)"><i class="ti ti-glass-full" aria-hidden="true"></i> Service</div>
+          <div class="chip" onclick="toggleChip(this)"><i class="ti ti-music" aria-hidden="true"></i> Ton/Licht</div>
+          <div class="chip" onclick="toggleChip(this)"><i class="ti ti-speakerphone" aria-hidden="true"></i> Promotion</div>
+          <div class="chip" onclick="toggleChip(this)"><i class="ti ti-forklift" aria-hidden="true"></i> Staplerschein</div>
+          <div class="chip" onclick="toggleChip(this)"><i class="ti ti-camera" aria-hidden="true"></i> Foto/Video</div>
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="section-label" style="margin-bottom: 8px;">Reichweite</div>
+          <div class="chips-wrap">
+            <div class="chip selected" onclick="toggleChip(this)">Ortseinsätze</div>
+            <div class="chip" onclick="toggleChip(this)">Regionaleinsätze</div>
+            <div class="chip" onclick="toggleChip(this)">Ferneinsätze (inkl. Übernachtung)</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="field-wrap">
+            <span class="field-label">Führerschein</span>
+            <select class="field-input"><option>Nein</option><option>Ja – PKW</option><option>Ja – PKW + Anhänger</option><option>Ja – LKW</option></select>
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Beschäftigungsart</span>
+            <select class="field-input"><option>Minijob</option><option>Kurzfristige Beschäftigung</option><option>Gewerbeschein</option><option>Andere</option></select>
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Einsatzbereitschaft</span>
+            <select class="field-input"><option>Flexibel</option><option>Wochenenden</option><option>Abends</option><option>Werktags</option></select>
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Erfahrung (Jahre)</span>
+            <select class="field-input"><option>Keine</option><option>Unter 1 Jahr</option><option>1–3 Jahre</option><option>3+ Jahre</option></select>
+          </div>
+        </div>
+        <div class="field-wrap" style="margin-top: 10px;">
+          <span class="field-label">Erfahrung (Details)</span>
+          <textarea class="field-input" style="resize: vertical; min-height: 64px;" placeholder="z.B. Servicekraft auf Festivals, Bühnenhelfer, 3 Jahre Gastronomie…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-label">Fotos & Dokumente</div>
+        <div class="upload-box" style="margin-bottom: 8px;">
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+          <p>Bewerberfoto hochladen (1–2 Fotos, max. 5 MB)</p>
+        </div>
+        <div class="upload-box">
+          <i class="ti ti-file-description" aria-hidden="true"></i>
+          <p>Weitere Dokumente: Gewerbeschein, Gesundheitszeugnis, Staplerschein etc.</p>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-label">Account erstellen</div>
+        <div class="form-grid">
+          <div class="field-wrap">
+            <span class="field-label">Passwort <span class="field-req">*</span></span>
+            <input class="field-input" type="password" placeholder="••••••••" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Passwort wiederholen <span class="field-req">*</span></span>
+            <input class="field-input" type="password" placeholder="••••••••" />
+          </div>
+        </div>
+        <p style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 8px;">Mit deinem Account kannst du deinen Bewerbungsstatus verfolgen und über neue Jobs informiert werden.</p>
+      </div>
+
+      <button class="btn-primary">Bewerbung absenden <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- JOBS VIEW -->
+  <div class="view" id="view-jobs">
+    <div class="jobs-header">
+      <h1>Aktuelle Einsätze</h1>
+      <p>Eingeloggte Bewerber können sich direkt auf Jobs bewerben</p>
+    </div>
+    <div class="jobs-list">
+      <div class="job-card">
+        <div class="job-card-top">
+          <div class="job-title">Aufbauteam – Tattoo Convention Frankfurt</div>
+          <span class="job-badge badge-urgent">Dringend</span>
+        </div>
+        <div class="job-meta">
+          <div class="job-meta-item"><i class="ti ti-calendar" aria-hidden="true"></i> 14.–16. Juni 2025</div>
+          <div class="job-meta-item"><i class="ti ti-map-pin" aria-hidden="true"></i> Frankfurt am Main</div>
+          <div class="job-meta-item"><i class="ti ti-tool" aria-hidden="true"></i> Auf- & Abbau</div>
+          <div class="job-meta-item"><i class="ti ti-users" aria-hidden="true"></i> 4 Plätze frei</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-top">
+          <div class="job-title">Servicekräfte – Firmenevent Bielefeld</div>
+          <span class="job-badge badge-new">Neu</span>
+        </div>
+        <div class="job-meta">
+          <div class="job-meta-item"><i class="ti ti-calendar" aria-hidden="true"></i> 21. Juni 2025</div>
+          <div class="job-meta-item"><i class="ti ti-map-pin" aria-hidden="true"></i> Bielefeld</div>
+          <div class="job-meta-item"><i class="ti ti-glass-full" aria-hidden="true"></i> Service</div>
+          <div class="job-meta-item"><i class="ti ti-users" aria-hidden="true"></i> 6 Plätze frei</div>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-card-top">
+          <div class="job-title">Promotionteam – Messe Hannover</div>
+          <span class="job-badge badge-open">Offen</span>
+        </div>
+        <div class="job-meta">
+          <div class="job-meta-item"><i class="ti ti-calendar" aria-hidden="true"></i> 28.–30. Juni 2025</div>
+          <div class="job-meta-item"><i class="ti ti-map-pin" aria-hidden="true"></i> Hannover</div>
+          <div class="job-meta-item"><i class="ti ti-speakerphone" aria-hidden="true"></i> Promotion</div>
+          <div class="job-meta-item"><i class="ti ti-users" aria-hidden="true"></i> 3 Plätze frei</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN VIEW -->
+  <div class="view" id="view-admin">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="sidebar-section">Übersicht</div>
+        <div class="sidebar-item active"><i class="ti ti-users" aria-hidden="true"></i> Bewerber</div>
+        <div class="sidebar-item"><i class="ti ti-briefcase" aria-hidden="true"></i> Jobs</div>
+        <div class="sidebar-section">Aktionen</div>
+        <div class="sidebar-item"><i class="ti ti-mail" aria-hidden="true"></i> Nachrichten</div>
+        <div class="sidebar-item"><i class="ti ti-bell" aria-hidden="true"></i> Benachricht.</div>
+        <div class="sidebar-section">System</div>
+        <div class="sidebar-item"><i class="ti ti-settings" aria-hidden="true"></i> Einstellungen</div>
+      </div>
+      <div class="admin-content">
+        <div class="admin-topbar">
+          <div class="admin-title">Bewerbungsübersicht</div>
+          <button class="action-btn"><i class="ti ti-download" aria-hidden="true"></i> Export</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Gesamt</div>
+            <div class="stat-val">24</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Neu</div>
+            <div class="stat-val blue">7</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Aktiv</div>
+            <div class="stat-val green">11</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Offen</div>
+            <div class="stat-val orange">6</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head">
+            <span>Bewerber</span>
+            <span>Bereich</span>
+            <span>Einsätze</span>
+            <span>Status</span>
+            <span></span>
+          </div>
+          <div class="table-row">
+            <div class="applicant-info"><span class="applicant-name">Lena Hoffmann</span><span class="applicant-sub">Bielefeld · Erstbewerber</span></div>
+            <span style="font-size: 11px;">Auf- & Abbau</span>
+            <span style="font-size: 11px; color: var(--color-text-secondary);">—</span>
+            <span><div class="status-pill status-new"><div class="tag-dot dot-new"></div>Neu</div></span>
+            <button class="action-btn">Öffnen</button>
+          </div>
+          <div class="table-row">
+            <div class="applicant-info"><span class="applicant-name">Marc Schulz</span><span class="applicant-sub">Hannover · 3× eingesetzt</span></div>
+            <span style="font-size: 11px;">Service</span>
+            <span style="font-size: 11px;">3</span>
+            <span><div class="status-pill status-active"><div class="tag-dot dot-active"></div>Aktiv</div></span>
+            <button class="action-btn">Öffnen</button>
+          </div>
+          <div class="table-row">
+            <div class="applicant-info"><span class="applicant-name">Jana Becker</span><span class="applicant-sub">Dortmund · Erstbewerber</span></div>
+            <span style="font-size: 11px;">Promotion</span>
+            <span style="font-size: 11px; color: var(--color-text-secondary);">—</span>
+            <span><div class="status-pill status-review"><div class="tag-dot dot-review"></div>In Prüfung</div></span>
+            <button class="action-btn">Öffnen</button>
+          </div>
+          <div class="table-row">
+            <div class="applicant-info"><span class="applicant-name">Tim Krause</span><span class="applicant-sub">Bielefeld · 1× eingesetzt</span></div>
+            <span style="font-size: 11px;">Ton/Licht</span>
+            <span style="font-size: 11px;">1</span>
+            <span><div class="status-pill status-active"><div class="tag-dot dot-active"></div>Aktiv</div></span>
+            <button class="action-btn">Öffnen</button>
+          </div>
+          <div class="table-row">
+            <div class="applicant-info"><span class="applicant-name">Sara Vogel</span><span class="applicant-sub">Gütersloh · Erstbewerber</span></div>
+            <span style="font-size: 11px;">Service</span>
+            <span style="font-size: 11px; color: var(--color-text-secondary);">—</span>
+            <span><div class="status-pill status-rejected"><div class="tag-dot dot-rejected"></div>Abgelehnt</div></span>
+            <button class="action-btn">Öffnen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = { apply: 0, jobs: 1, admin: 2 };
+  tabs[map[name]].classList.add('active');
+}
+function toggleChip(el) {
+  el.classList.toggle('selected');
+}
+</script>
